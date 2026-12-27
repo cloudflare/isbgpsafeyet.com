@@ -38,6 +38,11 @@ const DEBUG = false
 
 const IS_BGP_SAFE_YET = false // TODO - update when safe ;)
 
+// The page reads this to decide whether the ?mock= test override is allowed.
+// ENVIRONMENT comes from wrangler.toml. If it is missing, the page behaves as
+// production.
+const PAGE_ENVIRONMENT = typeof ENVIRONMENT === 'string' ? ENVIRONMENT : 'production'
+
 const OPERATORS = parseCSV(OPERATORS_STRING)
 const ISP_TWITTER = parseCSV(ISP_TWITTER_STRING)
 
@@ -117,13 +122,14 @@ async function handleEvent(event) {
 
     if (url.pathname === '/' || url.pathname === '/index.html') {
       response.headers.set('Cache-Control', 'public; max-age=60')
-      response.headers.set('Content-Security-Policy', "default-src 'none'; script-src 'self' data: 'unsafe-inline'; object-src 'none'; style-src 'self' ui.components.workers.dev; img-src 'self'; media-src 'none'; frame-src 'none'; font-src 'none'; connect-src 'self' invalid.rpki.isbgpsafeyet.com valid.rpki.isbgpsafeyet.com")
+      response.headers.set('Content-Security-Policy', "default-src 'none'; script-src 'self' data: 'unsafe-inline'; object-src 'none'; style-src 'self' ui.components.workers.dev; img-src 'self'; media-src 'none'; frame-src 'none'; font-src 'none'; connect-src 'self' invalid.rpki.isbgpsafeyet.com valid.rpki.isbgpsafeyet.com aspa-invalid.rpki.cloudflare.com")
       response.headers.set('X-XSS-Protection', '1; mode=block')
       response.headers.set('X-Frame-Options', 'DENY')
       response.headers.set('Referrer-Policy', 'unsafe-url')
 
       return new HTMLRewriter()
         .on('head', new VarInjector('ISP_TWITTER', ISP_TWITTER))
+        .on('head', new VarInjector('ENVIRONMENT', PAGE_ENVIRONMENT))
         .on('[data-is-bgp-safe-yet]', new StringInjector(IS_BGP_SAFE_YET ? 'Yes.' : 'No.'))
         .on('[data-major-operators-count]', new StringInjector(MAJOR_OPERATORS_COUNT))
         .on('table[data-js-table]', new OperatorsTableBuilder(OPERATORS))

@@ -199,7 +199,7 @@ h1, h2 {
 }
 
 .Test::before {
-  content: attr(data-type);
+  content: attr(data-label);
   display: block;
   font-size: .8em;
   font-weight: 600;
@@ -244,9 +244,58 @@ h1, h2 {
   border-left: 1em solid var(--green-5);
 }
 
+.Test[data-type="partial"] {
+  border-left: 1em solid var(--yellow-5);
+}
+
 .Test[data-type="error"],
 .Test[data-type="failure"] {
   border-left: 1em solid var(--red-5);
+}
+
+.Test[data-type="warp"] {
+  border-left: 1em solid var(--gray-6);
+}
+
+.Test--checks {
+  list-style: none;
+  margin: .6em 0 .2em;
+  padding: 0;
+  font-size: .9em;
+}
+
+.Test--checks li {
+  display: flex;
+  align-items: baseline;
+  margin: .2em 0;
+}
+
+.Test--checks li > i {
+  flex: none;
+  position: relative;
+  top: .2em;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: .5em;
+}
+
+.Test--checks li[data-outcome="pass"] > i {
+  color: var(--green-4);
+}
+
+.Test--checks li[data-outcome="fail"] > i {
+  color: var(--red-4);
+}
+
+.Test--checks li > i svg {
+  display: block;
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  fill: none;
+}
+
+.Test--checks strong {
+  color: var(--gray-0);
 }
 
 .Test summary {
@@ -779,10 +828,16 @@ h1, h2 {
 }
 
 .Diagram--header [unsafe],
+.Diagram--header [partial],
 .Diagram--header [safe] {
   padding-left: .2em;
   padding-right: .2em;
   border-radius: .15em;
+}
+
+.Diagram--header [partial] {
+  color: var(--status-yellow-fg);
+  background: var(--status-yellow-bg);
 }
 
 .Diagram--header [unsafe] {
