@@ -7,6 +7,7 @@
     "build": "webpack-cli",
     "build-worker": "wrangler deploy --dry-run --env production",
     "deploy-worker": "wrangler deploy --env production",
+    "deploy-staging": "wrangler deploy --env staging",
     "webpack-dev": "webpack-cli -w ",
     "wrangler-dev": "wrangler dev",
     "wrangler-whoami": "wrangler whoami",
